@@ -1,0 +1,25 @@
+definition_version: "2"
+
+entities:
+  horizon_catalog:
+    type: snowflake-app
+    identifier:
+      name: HORIZON_CATALOG
+      database: RESMED_DEMO_DB
+      schema: APPS
+    artifacts:
+      - src: ./*
+        dest: ./
+        ignore:
+          - node_modules
+          - .env*
+          - __pycache__
+          - "*.pyc"
+          - .next
+          - .git
+          - snowflake.log
+
+    query_warehouse: AI_ML_WH_SALES
+    build_eai:
+      name: ALLOW_ALL_EAI
+    code_workspace: RESMED_DEMO_DB.APPS.SNOWFLAKE_APPS

@@ -1,0 +1,20 @@
+install:
+  commands:
+    - ["npm", "ci", "--include=dev"]
+
+run:
+  command: ["node", ".next/standalone/server.js"]
+
+environment_variables:
+  - name: CATALOG_DB
+    value: "HORIZON_CATALOG_DB"
+  - name: CATALOG_SCHEMA
+    value: "APP"
+  # Set SAILPOINT_BASE_URL to your SailPoint instance URL (e.g., https://sailpoint.yourcompany.com)
+  # - name: SAILPOINT_BASE_URL
+  #   value: "https://sailpoint.yourcompany.com"
+
+profile:
+  label: "Horizon Data Catalog"
+  description: "Enterprise data catalog powered by Snowflake Horizon — discovery, lineage, business glossary, role explorer, governance dashboard, and AI assistant"
+  icon: icon.svg
