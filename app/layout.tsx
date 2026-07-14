@@ -1,5 +1,7 @@
 import type { Metadata } from "next"
 import type React from "react"
+import { GeistSans } from "geist/font/sans"
+import { GeistMono } from "geist/font/mono"
 import { NavSidebar } from "@/components/nav-sidebar"
 import { AIChat } from "@/components/ai-chat"
 import { QueryProvider } from "@/components/query-provider"
@@ -14,8 +16,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
-      <body className="antialiased" style={{ background: "var(--background)" }}>
+    <html lang="en" className={`dark ${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
+      <body className="antialiased" style={{ background: "var(--background)", fontFamily: "var(--font-geist-sans), -apple-system, BlinkMacSystemFont, sans-serif" }}>
         <QueryProvider>
           <div className="flex" style={{ minHeight: "100vh" }}>
             <NavSidebar />

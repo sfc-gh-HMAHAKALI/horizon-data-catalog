@@ -12,7 +12,7 @@ import { GitBranch, Database, BarChart3, RefreshCw, ArrowRight } from "lucide-re
 /* ── Custom node types ── */
 function SnowflakeTableNode({ data }: { data: Record<string,unknown> }) {
   return (
-    <div style={{ background: "var(--surface)", border: "1.5px solid var(--brand-primary)", borderRadius: 8, padding: "8px 14px", minWidth: 160, boxShadow: "0 0 12px rgba(41,181,232,0.2)" }}>
+    <div style={{ background: "var(--surface)", border: "1.5px solid var(--brand-primary)", borderRadius: 8, padding: "8px 14px", minWidth: 160, boxShadow: "0 0 12px rgba(56,139,253,0.2)" }}>
       <div style={{ fontSize: 9, color: "var(--brand-primary)", fontWeight: 700, textTransform: "uppercase", letterSpacing: 1, marginBottom: 2 }}>Snowflake</div>
       <div style={{ fontFamily: "monospace", fontWeight: 700, fontSize: 12, color: "var(--foreground)" }}>{String(data.label)}</div>
       {data.schema && <div style={{ fontSize: 10, color: "var(--muted-foreground)", marginTop: 1 }}>{String(data.schema)}</div>}
@@ -23,9 +23,9 @@ function ExternalSourceNode({ data }: { data: Record<string,unknown> }) {
   const icons: Record<string,string> = { "oracle": "🟠", "oracle fusion": "🟠", "sql server": "🔵", "mongodb": "🟢", "postgres": "🐘", "salesforce": "☁️", "github": "🐙" }
   const icon = Object.entries(icons).find(([k]) => String(data.system ?? "").toLowerCase().includes(k))?.[1] ?? "⬛"
   return (
-    <div style={{ background: "#111A28", border: "1.5px solid #546E7A", borderRadius: 8, padding: "8px 14px", minWidth: 160 }}>
-      <div style={{ fontSize: 9, color: "#78909C", fontWeight: 700, textTransform: "uppercase", letterSpacing: 1, marginBottom: 2 }}>{icon} {String(data.system ?? "Source")}</div>
-      <div style={{ fontFamily: "monospace", fontWeight: 600, fontSize: 11, color: "#CFD8DC" }}>{String(data.label)}</div>
+    <div style={{ background: "#161B22", border: "1.5px solid #484F58", borderRadius: 8, padding: "8px 14px", minWidth: 160 }}>
+      <div style={{ fontSize: 9, color: "#8B949E", fontWeight: 700, textTransform: "uppercase", letterSpacing: 1, marginBottom: 2 }}>{icon} {String(data.system ?? "Source")}</div>
+      <div style={{ fontFamily: "monospace", fontWeight: 600, fontSize: 11, color: "#E6EDF3" }}>{String(data.label)}</div>
     </div>
   )
 }
@@ -33,9 +33,9 @@ function BiToolNode({ data }: { data: Record<string,unknown> }) {
   const icons: Record<string,string> = { tableau: "📊", "power bi": "📊", looker: "👁" }
   const icon = Object.entries(icons).find(([k]) => String(data.system ?? "").toLowerCase().includes(k))?.[1] ?? "📊"
   return (
-    <div style={{ background: "#0A1E2A", border: "1.5px solid #00838F", borderRadius: 8, padding: "8px 14px", minWidth: 160 }}>
-      <div style={{ fontSize: 9, color: "#00ACC1", fontWeight: 700, textTransform: "uppercase", letterSpacing: 1, marginBottom: 2 }}>{icon} {String(data.system ?? "BI")}</div>
-      <div style={{ fontFamily: "monospace", fontWeight: 600, fontSize: 11, color: "#B2EBF2" }}>{String(data.label)}</div>
+    <div style={{ background: "#161B22", border: "1.5px solid #58A6FF", borderRadius: 8, padding: "8px 14px", minWidth: 160 }}>
+      <div style={{ fontSize: 9, color: "#79C0FF", fontWeight: 700, textTransform: "uppercase", letterSpacing: 1, marginBottom: 2 }}>{icon} {String(data.system ?? "BI")}</div>
+      <div style={{ fontFamily: "monospace", fontWeight: 600, fontSize: 11, color: "#E6EDF3" }}>{String(data.label)}</div>
     </div>
   )
 }
@@ -90,8 +90,8 @@ function LineageContent() {
             newEdges.push({
               id: `int-${e.source}-${e.target}`,
               source: e.source, target: e.target,
-              style: { stroke: "#F59E0B", strokeWidth: 1.5, strokeDasharray: "5 4" },
-              markerEnd: { type: MarkerType.ArrowClosed, color: "#F59E0B" },
+              style: { stroke: "#D29922", strokeWidth: 1.5, strokeDasharray: "5 4" },
+              markerEnd: { type: MarkerType.ArrowClosed, color: "#D29922" },
               label: e.depType ?? "",
             })
           }
@@ -126,8 +126,8 @@ function LineageContent() {
           if (!selectedTable || target === selectedTable || sourceId === selectedTable) {
             newEdges.push({
               id: `ext-${e.edgeId}`, source: sourceId, target,
-              style: { stroke: "#78909C", strokeWidth: 1.5, strokeDasharray: "4 3" },
-              markerEnd: { type: MarkerType.ArrowClosed, color: "#78909C" },
+              style: { stroke: "#8B949E", strokeWidth: 1.5, strokeDasharray: "4 3" },
+              markerEnd: { type: MarkerType.ArrowClosed, color: "#8B949E" },
               label: e.transformation ? e.transformation.slice(0, 30) : "",
               animated: true,
             })
@@ -159,8 +159,8 @@ function LineageContent() {
         </select>
         <div className="flex items-center gap-2 ml-auto">
           {[
-            { label: "Snowflake Internal", active: showInternal, onClick: () => setShowInternal(!showInternal), color: "#F59E0B" },
-            { label: "External Sources", active: showExternal, onClick: () => setShowExternal(!showExternal), color: "#78909C" },
+            { label: "Snowflake Internal", active: showInternal, onClick: () => setShowInternal(!showInternal), color: "#D29922" },
+            { label: "External Sources", active: showExternal, onClick: () => setShowExternal(!showExternal), color: "#8B949E" },
           ].map((opt) => (
             <button key={opt.label} onClick={opt.onClick} className="text-xs px-3 py-1.5 rounded-lg font-medium"
               style={{ background: opt.active ? `${opt.color}18` : "var(--surface-2)", color: opt.active ? opt.color : "var(--muted-foreground)", border: `1px solid ${opt.active ? `${opt.color}40` : "var(--border)"}` }}>
@@ -177,11 +177,11 @@ function LineageContent() {
       {/* Legend */}
       <div className="shrink-0 flex items-center gap-6 px-5 py-2 border-b" style={{ borderColor: "var(--border-subtle)", background: "var(--background)" }}>
         {[
-          { label: "Source System", color: "#546E7A", dash: false },
-          { label: "Snowflake", color: "#29B5E8", dash: false },
-          { label: "BI Tool", color: "#00838F", dash: false },
-          { label: "Internal Dep.", color: "#F59E0B", dash: true },
-          { label: "External Flow", color: "#78909C", dash: true },
+          { label: "Source System", color: "#484F58", dash: false },
+          { label: "Snowflake", color: "#58A6FF", dash: false },
+          { label: "BI Tool", color: "#58A6FF", dash: false },
+          { label: "Internal Dep.", color: "#D29922", dash: true },
+          { label: "External Flow", color: "#8B949E", dash: true },
         ].map((l) => (
           <div key={l.label} className="flex items-center gap-1.5 text-xs" style={{ color: "var(--dim-foreground)" }}>
             <div style={{ width: 20, height: 2, background: l.color, borderRadius: 1, backgroundImage: l.dash ? `repeating-linear-gradient(90deg, ${l.color} 0 4px, transparent 4px 7px)` : undefined }} />

@@ -104,7 +104,7 @@ function RolesContent() {
                         <motion.div key={i} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.05 }}
                           className="glass-card flex items-center gap-4 p-4" style={{ display: "flex" }}>
                           <div className="flex items-center justify-center rounded-lg shrink-0"
-                            style={{ width: 40, height: 40, background: "rgba(41,181,232,0.12)", border: "1px solid rgba(41,181,232,0.2)" }}>
+                            style={{ width: 40, height: 40, background: "rgba(56,139,253,0.12)", border: "1px solid rgba(56,139,253,0.2)" }}>
                             <Shield size={18} style={{ color: "var(--brand-primary)" }} />
                           </div>
                           <div className="flex-1 min-w-0">
@@ -116,7 +116,7 @@ function RolesContent() {
                           {g.sailpointUrl ? (
                             <a href={g.sailpointUrl} target="_blank" rel="noopener noreferrer"
                               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold"
-                              style={{ background: "rgba(41,181,232,0.15)", color: "var(--brand-accent)", border: "1px solid rgba(41,181,232,0.3)" }}>
+                              style={{ background: "rgba(56,139,253,0.15)", color: "var(--brand-accent)", border: "1px solid rgba(56,139,253,0.3)" }}>
                               Request via SailPoint <ExternalLink size={10} />
                             </a>
                           ) : (
@@ -133,7 +133,7 @@ function RolesContent() {
                     <div className="flex flex-wrap gap-2">
                       {writeRoles.map((g, i) => (
                         <span key={i} className="text-xs px-2.5 py-1 rounded font-mono"
-                          style={{ background: "rgba(239,68,68,0.1)", color: "#F87171", border: "1px solid rgba(239,68,68,0.2)" }}>
+                          style={{ background: "rgba(248,81,73,0.1)", color: "#F85149", border: "1px solid rgba(248,81,73,0.2)" }}>
                           {g.roleName} ({g.privilege})
                         </span>
                       ))}

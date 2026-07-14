@@ -14,8 +14,8 @@ interface GlossaryTerm {
 
 const STATUS_BADGE: Record<string, { bg: string; text: string; label: string; icon: React.ReactNode }> = {
   DRAFT:            { bg: "rgba(100,116,139,0.15)", text: "#94A3B8", label: "Draft",            icon: <Clock size={10} /> },
-  PENDING_APPROVAL: { bg: "rgba(245,158,11,0.15)",  text: "#FCD34D", label: "Pending Approval", icon: <AlertCircle size={10} /> },
-  PUBLISHED:        { bg: "rgba(34,197,94,0.15)",   text: "#4ADE80", label: "Published",        icon: <Check size={10} /> },
+  PENDING_APPROVAL: { bg: "rgba(210,153,34,0.15)",  text: "#D29922", label: "Pending Approval", icon: <AlertCircle size={10} /> },
+  PUBLISHED:        { bg: "rgba(63,185,80,0.15)",   text: "#3FB950", label: "Published",        icon: <Check size={10} /> },
 }
 
 function GlossaryContent() {
@@ -122,7 +122,7 @@ function GlossaryContent() {
           <button key={t} onClick={() => setTab(t)}
             className="px-4 py-3 text-sm font-medium border-b-2 transition-all capitalize"
             style={{ borderColor: tab === t ? "var(--brand-primary)" : "transparent", color: tab === t ? "var(--brand-primary)" : "var(--muted-foreground)" }}>
-            {t === "add" ? <span className="flex items-center gap-1.5"><Plus size={13} /> Add Term</span> : t === "pending" ? <>Pending Review{pendingCount > 0 && <span className="ml-1.5 px-1.5 py-0.5 rounded-full text-xs" style={{ background: "rgba(245,158,11,0.15)", color: "#FCD34D" }}>{pendingCount}</span>}</> : t.charAt(0).toUpperCase() + t.slice(1)}
+            {t === "add" ? <span className="flex items-center gap-1.5"><Plus size={13} /> Add Term</span> : t === "pending" ? <>Pending Review{pendingCount > 0 && <span className="ml-1.5 px-1.5 py-0.5 rounded-full text-xs" style={{ background: "rgba(210,153,34,0.15)", color: "#D29922" }}>{pendingCount}</span>}</> : t.charAt(0).toUpperCase() + t.slice(1)}
           </button>
         ))}
       </div>
@@ -151,7 +151,7 @@ function GlossaryContent() {
                   {tableNames.slice(0, 20).map(t => (
                     <button key={t} onClick={() => setNewTerm(p => ({ ...p, linkedTables: p.linkedTables.includes(t) ? p.linkedTables.filter(x => x !== t) : [...p.linkedTables, t] }))}
                       className="text-xs px-2.5 py-1 rounded-lg font-mono transition-all"
-                      style={{ background: newTerm.linkedTables.includes(t) ? "rgba(41,181,232,0.15)" : "var(--surface-2)", color: newTerm.linkedTables.includes(t) ? "var(--brand-accent)" : "var(--muted-foreground)", border: `1px solid ${newTerm.linkedTables.includes(t) ? "rgba(41,181,232,0.3)" : "var(--border)"}` }}>
+                      style={{ background: newTerm.linkedTables.includes(t) ? "rgba(56,139,253,0.15)" : "var(--surface-2)", color: newTerm.linkedTables.includes(t) ? "var(--brand-accent)" : "var(--muted-foreground)", border: `1px solid ${newTerm.linkedTables.includes(t) ? "rgba(56,139,253,0.3)" : "var(--border)"}` }}>
                       {t}
                     </button>
                   ))}
@@ -215,7 +215,7 @@ function GlossaryContent() {
                             <div><span style={{ color: "var(--dim-foreground)" }}>Updated:</span> <span style={{ color: "var(--foreground)" }}>{term.updatedAt ? new Date(term.updatedAt).toLocaleDateString() : "—"}</span></div>
                           </div>
                           {term.reviewNote && (
-                            <div className="rounded-lg px-3 py-2 text-xs" style={{ background: "rgba(245,158,11,0.1)", border: "1px solid rgba(245,158,11,0.3)", color: "#FCD34D" }}>
+                            <div className="rounded-lg px-3 py-2 text-xs" style={{ background: "rgba(210,153,34,0.1)", border: "1px solid rgba(210,153,34,0.3)", color: "#D29922" }}>
                               Reviewer note: {term.reviewNote}
                             </div>
                           )}
@@ -230,21 +230,21 @@ function GlossaryContent() {
                             {term.status === "PENDING_APPROVAL" && (
                               <>
                                 <button onClick={() => doAction(term.termId, "approve", actionNote)} disabled={acting === term.termId}
-                                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold" style={{ background: "rgba(34,197,94,0.15)", color: "#4ADE80", border: "1px solid rgba(34,197,94,0.3)" }}>
+                                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold" style={{ background: "rgba(63,185,80,0.15)", color: "#3FB950", border: "1px solid rgba(63,185,80,0.3)" }}>
                                   <Check size={11} /> Approve
                                 </button>
                                 <div className="flex items-center gap-1 flex-1">
                                   <input type="text" placeholder="Rejection note (optional)" value={actionNote} onChange={e => setActionNote(e.target.value)}
                                     className="search-input text-xs flex-1" style={{ padding: "6px 10px" }} />
                                   <button onClick={() => doAction(term.termId, "reject", actionNote)} disabled={acting === term.termId}
-                                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0" style={{ background: "rgba(239,68,68,0.12)", color: "#F87171", border: "1px solid rgba(239,68,68,0.3)" }}>
+                                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0" style={{ background: "rgba(248,81,73,0.12)", color: "#F85149", border: "1px solid rgba(248,81,73,0.3)" }}>
                                     <X size={11} /> Reject
                                   </button>
                                 </div>
                               </>
                             )}
                             {term.status === "PUBLISHED" && (
-                              <span className="flex items-center gap-1 text-xs" style={{ color: "#4ADE80" }}><Check size={11} /> Published</span>
+                              <span className="flex items-center gap-1 text-xs" style={{ color: "#3FB950" }}><Check size={11} /> Published</span>
                             )}
                           </div>
                         </motion.div>

@@ -6,12 +6,9 @@ import { Sparkles, X, Send, Bot, User, RefreshCw } from "lucide-react"
 
 interface Message { role: "user" | "assistant"; content: string }
 
-interface AIChatProps {
-  db?: string
-  schema?: string
-}
+interface AIChatProps {}
 
-export function AIChat({ db, schema }: AIChatProps) {
+export function AIChat({}: AIChatProps) {
   const [open, setOpen] = useState(false)
   const [messages, setMessages] = useState<Message[]>([
     { role: "assistant", content: "Hi! I'm the Horizon catalog assistant. Ask me about tables, metrics, data lineage, roles, or anything in this schema." }
@@ -44,7 +41,6 @@ export function AIChat({ db, schema }: AIChatProps) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           messages: newMessages.slice(-8).map(m => ({ role: m.role, content: m.content })),
-          db, schema,
         }),
       })
       const data = await res.json()
@@ -72,11 +68,11 @@ export function AIChat({ db, schema }: AIChatProps) {
               onClick={() => setOpen(true)}
               style={{
                 display: "flex", alignItems: "center", gap: 8,
-                background: "linear-gradient(135deg, #29B5E8, #1A9AC4)",
+                background: "linear-gradient(135deg, #58A6FF, #388BFD)",
                 color: "white", border: "none",
                 borderRadius: 50, padding: "12px 20px",
                 fontSize: 14, fontWeight: 600,
-                boxShadow: "0 4px 24px rgba(41,181,232,0.45)",
+                boxShadow: "0 4px 24px rgba(56,139,253,0.45)",
                 cursor: "pointer",
                 animation: "pulse-ring 3s infinite",
               }}
@@ -104,7 +100,7 @@ export function AIChat({ db, schema }: AIChatProps) {
               background: "var(--surface)",
               border: "1px solid var(--border)",
               borderRadius: 16,
-              boxShadow: "0 24px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(41,181,232,0.1)",
+              boxShadow: "0 24px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(56,139,253,0.1)",
               overflow: "hidden",
             }}
           >
@@ -112,15 +108,15 @@ export function AIChat({ db, schema }: AIChatProps) {
             <div style={{
               display: "flex", alignItems: "center", gap: 10,
               padding: "14px 16px",
-              background: "linear-gradient(135deg, rgba(41,181,232,0.12), rgba(41,181,232,0.04))",
+              background: "linear-gradient(135deg, rgba(56,139,253,0.12), rgba(56,139,253,0.04))",
               borderBottom: "1px solid var(--border)",
               flexShrink: 0,
             }}>
               <div style={{
                 width: 32, height: 32, borderRadius: "50%",
-                background: "linear-gradient(135deg, #29B5E8, #1A9AC4)",
+                background: "linear-gradient(135deg, #58A6FF, #388BFD)",
                 display: "flex", alignItems: "center", justifyContent: "center",
-                boxShadow: "0 0 12px rgba(41,181,232,0.4)",
+                boxShadow: "0 0 12px rgba(56,139,253,0.4)",
               }}>
                 <Bot size={16} color="white" />
               </div>
@@ -157,7 +153,7 @@ export function AIChat({ db, schema }: AIChatProps) {
                 >
                   {msg.role === "assistant" && (
                     <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4 }}>
-                      <div style={{ width: 18, height: 18, borderRadius: "50%", background: "rgba(41,181,232,0.2)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <div style={{ width: 18, height: 18, borderRadius: "50%", background: "rgba(56,139,253,0.2)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                         <Bot size={10} style={{ color: "var(--brand-primary)" }} />
                       </div>
                       <span style={{ fontSize: 10, color: "var(--dim-foreground)", fontWeight: 600 }}>HORIZON AI</span>
@@ -172,7 +168,7 @@ export function AIChat({ db, schema }: AIChatProps) {
               {loading && (
                 <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4 }}>
-                    <div style={{ width: 18, height: 18, borderRadius: "50%", background: "rgba(41,181,232,0.2)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <div style={{ width: 18, height: 18, borderRadius: "50%", background: "rgba(56,139,253,0.2)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                       <Bot size={10} style={{ color: "var(--brand-primary)" }} />
                     </div>
                     <span style={{ fontSize: 10, color: "var(--dim-foreground)", fontWeight: 600 }}>HORIZON AI</span>
@@ -202,7 +198,7 @@ export function AIChat({ db, schema }: AIChatProps) {
                       borderRadius: 20, padding: "4px 10px", fontSize: 11, color: "var(--muted-foreground)",
                       cursor: "pointer", transition: "all 0.15s",
                     }}
-                    onMouseEnter={(e) => { e.currentTarget.style.borderColor = "rgba(41,181,232,0.4)"; e.currentTarget.style.color = "var(--foreground)" }}
+                    onMouseEnter={(e) => { e.currentTarget.style.borderColor = "rgba(56,139,253,0.4)"; e.currentTarget.style.color = "var(--foreground)" }}
                     onMouseLeave={(e) => { e.currentTarget.style.borderColor = "var(--border)"; e.currentTarget.style.color = "var(--muted-foreground)" }}
                   >
                     {prompt}

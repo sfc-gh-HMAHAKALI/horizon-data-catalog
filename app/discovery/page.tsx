@@ -72,7 +72,7 @@ function DiscoveryContent() {
           <button
             onClick={() => setSelectedDomain("")}
             className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-all mb-1"
-            style={{ background: !selectedDomain ? "rgba(41,181,232,0.1)" : "transparent", color: !selectedDomain ? "var(--brand-accent)" : "var(--muted-foreground)", borderLeft: !selectedDomain ? "3px solid var(--brand-primary)" : "3px solid transparent" }}
+            style={{ background: !selectedDomain ? "rgba(56,139,253,0.1)" : "transparent", color: !selectedDomain ? "var(--brand-accent)" : "var(--muted-foreground)", borderLeft: !selectedDomain ? "3px solid var(--brand-primary)" : "3px solid transparent" }}
           >
             <Database size={14} /> All Assets
             <span className="ml-auto text-xs" style={{ color: "var(--dim-foreground)" }}>{assets.length}</span>
@@ -145,17 +145,17 @@ function DiscoveryContent() {
                   transition={{ delay: i * 0.02, duration: 0.25 }}
                   className="glass-card p-4 cursor-pointer group"
                   onClick={() => setSelectedAsset(asset.tableName === selectedAsset ? null : asset.tableName)}
-                  style={{ borderColor: selectedAsset === asset.tableName ? "rgba(41,181,232,0.4)" : undefined }}
+                  style={{ borderColor: selectedAsset === asset.tableName ? "rgba(56,139,253,0.4)" : undefined }}
                 >
                   {/* Header row */}
                   <div className="flex items-start justify-between gap-2 mb-2">
                     <div className="flex items-center gap-1.5 min-w-0">
                       <span className="text-xs px-1.5 py-0.5 rounded font-mono font-semibold shrink-0"
-                        style={{ background: "rgba(41,181,232,0.12)", color: "var(--brand-primary)", border: "1px solid rgba(41,181,232,0.3)" }}>
+                        style={{ background: "rgba(56,139,253,0.12)", color: "var(--brand-primary)", border: "1px solid rgba(56,139,253,0.3)" }}>
                         TABLE
                       </span>
                       {asset.certified && (
-                        <Star size={12} style={{ color: "#22C55E", fill: "#22C55E" }} />
+                        <Star size={12} style={{ color: "#3FB950", fill: "#3FB950" }} />
                       )}
                     </div>
                     <ChevronRight size={12} style={{ color: "var(--dim-foreground)" }} className="shrink-0 mt-0.5 opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -326,9 +326,9 @@ function FilterChip({ active, onClick, icon, label }: { active: boolean; onClick
       onClick={onClick}
       className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all"
       style={{
-        background: active ? "rgba(41,181,232,0.15)" : "var(--surface-2)",
+        background: active ? "rgba(56,139,253,0.15)" : "var(--surface-2)",
         color: active ? "var(--brand-accent)" : "var(--muted-foreground)",
-        border: `1px solid ${active ? "rgba(41,181,232,0.3)" : "var(--border)"}`,
+        border: `1px solid ${active ? "rgba(56,139,253,0.3)" : "var(--border)"}`,
       }}
     >
       {icon} {label}

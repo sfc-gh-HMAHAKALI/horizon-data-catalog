@@ -14,8 +14,8 @@ import { Network, Eye, EyeOff, Filter, RefreshCw, Key, ArrowRight } from "lucide
 /* ── Node rendering ── */
 function TableNode({ data }: { data: Record<string, unknown> }) {
   const sensitivity = String(data.sensitivity ?? "NONE")
-  const borderColor = { PHI: "#EF4444", PII: "#F97316", FINANCIAL: "#EAB308", SENSITIVE: "#A855F7" }[sensitivity] ?? "var(--border)"
-  const typeColor = data.tableType === "VIEW" ? "#A78BFA" : "var(--brand-primary)"
+  const borderColor = { PHI: "#F85149", PII: "#F97316", FINANCIAL: "#EAB308", SENSITIVE: "#A371F7" }[sensitivity] ?? "var(--border)"
+  const typeColor = data.tableType === "VIEW" ? "#A371F7" : "var(--brand-primary)"
 
   return (
     <div
@@ -41,7 +41,7 @@ function TableNode({ data }: { data: Record<string, unknown> }) {
         <span style={{ fontSize: 11, color: "var(--foreground)", fontWeight: 600, flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
           {String(data.label)}
         </span>
-        {data.certified && <span style={{ color: "#22C55E", fontSize: 11 }}>★</span>}
+        {data.certified && <span style={{ color: "#3FB950", fontSize: 11 }}>★</span>}
         {sensitivity !== "NONE" && (
           <span style={{ fontSize: 9, color: borderColor, fontWeight: 700, padding: "1px 4px", borderRadius: 3, background: `${borderColor}20`, border: `1px solid ${borderColor}40` }}>
             {sensitivity.slice(0, 3)}
@@ -51,9 +51,9 @@ function TableNode({ data }: { data: Record<string, unknown> }) {
       {/* Columns */}
       {(data.columns as { name: string; type: string; isPk?: boolean; isFk?: boolean }[] ?? []).slice(0, 8).map((col, i) => (
         <div key={i} style={{ display: "flex", alignItems: "center", gap: 6, padding: "3px 10px", fontSize: 11, borderBottom: "1px solid var(--border-subtle)" }}>
-          {col.isPk && <Key size={9} style={{ color: "#F59E0B", flexShrink: 0 }} />}
+          {col.isPk && <Key size={9} style={{ color: "#D29922", flexShrink: 0 }} />}
           {col.isFk && <ArrowRight size={9} style={{ color: "var(--brand-primary)", flexShrink: 0 }} />}
-          <span style={{ flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", color: col.isPk ? "#F59E0B" : "var(--foreground)" }}>
+          <span style={{ flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", color: col.isPk ? "#D29922" : "var(--foreground)" }}>
             {col.name}
           </span>
           <span style={{ color: "var(--dim-foreground)", flexShrink: 0 }}>{col.type.split("(")[0].toLowerCase()}</span>
@@ -132,8 +132,8 @@ function ErdContent() {
             id: `fk-${fk.fkTable}-${fk.fkColumn}-${fk.pkTable}`,
             source: fk.fkTable, target: fk.pkTable,
             label: `${fk.fkColumn} → ${fk.pkColumn}`,
-            style: { stroke: "#29B5E8", strokeWidth: 1.5 },
-            markerEnd: { type: "arrowclosed" as const, color: "#29B5E8" },
+            style: { stroke: "#58A6FF", strokeWidth: 1.5 },
+            markerEnd: { type: "arrowclosed" as const, color: "#58A6FF" },
             animated: false,
           })
         }
@@ -145,7 +145,7 @@ function ErdContent() {
             newEdges.push({
               id: `dep-${e.source}-${e.target}`,
               source: e.source, target: e.target,
-              style: { stroke: "#F59E0B", strokeWidth: 1.5, strokeDasharray: "5 4" },
+              style: { stroke: "#D29922", strokeWidth: 1.5, strokeDasharray: "5 4" },
               label: e.depType,
             })
           }
@@ -189,9 +189,9 @@ function ErdContent() {
           />
         </div>
         <div className="flex items-center gap-2 ml-auto">
-          <ToggleBtn active={showFk} onClick={() => setShowFk(!showFk)} label="Foreign Keys" color="#29B5E8" />
-          <ToggleBtn active={showDeps} onClick={() => setShowDeps(!showDeps)} label="Dependencies" color="#F59E0B" />
-          <ToggleBtn active={showClassification} onClick={() => setShowClassification(!showClassification)} label="Classification" color="#EF4444" />
+          <ToggleBtn active={showFk} onClick={() => setShowFk(!showFk)} label="Foreign Keys" color="#58A6FF" />
+          <ToggleBtn active={showDeps} onClick={() => setShowDeps(!showDeps)} label="Dependencies" color="#D29922" />
+          <ToggleBtn active={showClassification} onClick={() => setShowClassification(!showClassification)} label="Classification" color="#F85149" />
           <button
             onClick={loadGraph}
             disabled={loading}
@@ -205,18 +205,18 @@ function ErdContent() {
 
       {/* Legend */}
       <div className="shrink-0 flex items-center gap-4 px-5 py-2 border-b" style={{ borderColor: "var(--border-subtle)", background: "var(--background)" }}>
-        {[["FK", "#29B5E8"], ["Dependency", "#F59E0B"]].map(([label, color]) => (
+        {[["FK", "#58A6FF"], ["Dependency", "#D29922"]].map(([label, color]) => (
           <div key={label} className="flex items-center gap-1.5 text-xs" style={{ color: "var(--dim-foreground)" }}>
             <div style={{ width: 20, height: 2, background: color, borderRadius: 1 }} /> {label}
           </div>
         ))}
-        {[["PHI", "#EF4444"], ["PII", "#F97316"], ["Financial", "#EAB308"], ["Sensitive", "#A855F7"]].map(([label, color]) => (
+        {[["PHI", "#F85149"], ["PII", "#F97316"], ["Financial", "#EAB308"], ["Sensitive", "#A371F7"]].map(([label, color]) => (
           <div key={label} className="flex items-center gap-1.5 text-xs" style={{ color: "var(--dim-foreground)" }}>
             <div style={{ width: 10, height: 10, borderRadius: 2, border: `2px solid ${color}` }} /> {label}
           </div>
         ))}
         <div className="flex items-center gap-1.5 text-xs ml-auto" style={{ color: "var(--dim-foreground)" }}>
-          <Key size={10} style={{ color: "#F59E0B" }} /> PK &nbsp; <ArrowRight size={10} style={{ color: "var(--brand-primary)" }} /> FK
+          <Key size={10} style={{ color: "#D29922" }} /> PK &nbsp; <ArrowRight size={10} style={{ color: "var(--brand-primary)" }} /> FK
         </div>
       </div>
 

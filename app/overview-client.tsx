@@ -35,11 +35,11 @@ function AnimatedNumber({ value }: { value: number }) {
 }
 
 const KPIS = [
-  { key: "tableCount",      label: "Registered Assets",  icon: Database,    color: "#29B5E8", desc: "Tables in catalog" },
-  { key: "certifiedCount",  label: "Certified",          icon: CheckCircle2, color: "#22C55E", desc: "Production-ready" },
-  { key: "ownedCount",      label: "Owned",              icon: Users,       color: "#A78BFA", desc: "With named owner" },
-  { key: "pendingApprovals",label: "Pending Approval",   icon: BookOpen,    color: "#F59E0B", desc: "Glossary review" },
-  { key: "domainsCount",    label: "Data Domains",       icon: Layers,      color: "#F472B6", desc: "Configured domains" },
+  { key: "tableCount",      label: "Registered Assets",  icon: Database,    color: "#58A6FF", desc: "Tables in catalog" },
+  { key: "certifiedCount",  label: "Certified",          icon: CheckCircle2, color: "#3FB950", desc: "Production-ready" },
+  { key: "ownedCount",      label: "Owned",              icon: Users,       color: "#A371F7", desc: "With named owner" },
+  { key: "pendingApprovals",label: "Pending Approval",   icon: BookOpen,    color: "#D29922", desc: "Glossary review" },
+  { key: "domainsCount",    label: "Data Domains",       icon: Layers,      color: "#DB6D28", desc: "Configured domains" },
 ]
 
 const QUICK_LINKS = [
@@ -97,8 +97,8 @@ export function OverviewClient(props: OverviewClientProps) {
 
         {/* Progress bars */}
         <motion.section className="grid grid-cols-2 gap-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }}>
-          <ProgressCard label="Certification Coverage" value={certPct} color="#22C55E" />
-          <ProgressCard label="Ownership Coverage" value={ownedPct} color="#A78BFA" />
+          <ProgressCard label="Certification Coverage" value={certPct} color="#3FB950" />
+          <ProgressCard label="Ownership Coverage" value={ownedPct} color="#A371F7" />
         </motion.section>
 
         {/* Quick links + Needs attention */}
@@ -111,7 +111,7 @@ export function OverviewClient(props: OverviewClientProps) {
                 return (
                   <Link key={link.href} href={link.href} className="glass-card flex items-center gap-4 p-4 no-underline group" style={{ display: "flex" }}>
                     <div className="rounded-lg flex items-center justify-center shrink-0"
-                      style={{ width: 40, height: 40, background: "var(--brand-primary-glow)", border: "1px solid rgba(41,181,232,0.2)" }}>
+                      style={{ width: 40, height: 40, background: "var(--brand-primary-glow)", border: "1px solid rgba(56,139,253,0.2)" }}>
                       <Icon size={18} style={{ color: "var(--brand-primary)" }} />
                     </div>
                     <div className="flex-1 min-w-0">
@@ -165,8 +165,8 @@ function ProgressCard({ label, value, color }: { label: string; value: number; c
         <span className="text-sm font-medium" style={{ color: "var(--foreground)" }}>{label}</span>
         <span className="text-lg font-bold" style={{ color }}>{value}%</span>
       </div>
-      <div className="h-2 rounded-full overflow-hidden" style={{ background: "var(--surface-2)" }}>
-        <motion.div className="h-full rounded-full" style={{ background: `linear-gradient(90deg, ${color}, ${color}88)` }}
+      <div className="h-2 rounded-full overflow-hidden" style={{ background: "var(--surface-3)" }}>
+        <motion.div className="h-full rounded-full" style={{ background: color }}
           initial={{ width: 0 }} animate={{ width: `${value}%` }} transition={{ duration: 1, delay: 0.3, ease: "easeOut" }} />
       </div>
     </div>

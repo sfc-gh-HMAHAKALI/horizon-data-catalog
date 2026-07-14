@@ -44,8 +44,8 @@ export function NavSidebar({ pendingApprovals = 0, schema }: NavSidebarProps) {
           className="shrink-0 flex items-center justify-center rounded-lg"
           style={{
             width: 32, height: 32,
-            background: "linear-gradient(135deg, #29B5E8, #1A9AC4)",
-            boxShadow: "0 0 16px rgba(41,181,232,0.4)",
+            background: "linear-gradient(135deg, #58A6FF, #388BFD)",
+            boxShadow: "0 2px 8px rgba(56,139,253,0.3)",
           }}
         >
           {/* Inline catalog icon */}
@@ -92,8 +92,8 @@ export function NavSidebar({ pendingApprovals = 0, schema }: NavSidebarProps) {
               href={item.href}
               className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium transition-all duration-150 relative group"
               style={{
-                color: isActive ? "var(--brand-accent)" : "var(--muted-foreground)",
-                background: isActive ? "rgba(41,181,232,0.1)" : "transparent",
+                color: isActive ? "var(--foreground)" : "var(--muted-foreground)",
+                background: isActive ? "rgba(56,139,253,0.08)" : "transparent",
                 borderLeft: isActive ? "3px solid var(--brand-primary)" : "3px solid transparent",
               }}
             >

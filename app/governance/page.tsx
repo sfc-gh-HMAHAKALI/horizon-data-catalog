@@ -19,7 +19,7 @@ interface GovData {
   completeness: Completeness[]; popularity: Popularity[]; glossaryStatus: Record<string,number>; stewardship: Stewardship[]
 }
 
-const DOMAIN_COLORS = ["#29B5E8","#22C55E","#F59E0B","#A855F7","#F472B6","#60CDFF","#34D399","#FB923C"]
+const DOMAIN_COLORS = ["#58A6FF","#3FB950","#D29922","#A371F7","#DB6D28","#79C0FF","#3FB950","#FB923C"]
 
 function GovernanceContent() {
   const [data, setData] = useState<GovData | null>(null)
@@ -43,11 +43,11 @@ function GovernanceContent() {
   const avgScore = total > 0 ? Math.round(data!.completeness.reduce((s, c) => s + c.score, 0) / total) : 0
 
   const kpis = [
-    { label: "Descriptions", val: withDesc, total, pct: total > 0 ? Math.round(withDesc/total*100) : 0, color: "#29B5E8" },
-    { label: "Owned", val: withOwner, total, pct: total > 0 ? Math.round(withOwner/total*100) : 0, color: "#22C55E" },
-    { label: "Certified", val: certified, total, pct: total > 0 ? Math.round(certified/total*100) : 0, color: "#60CDFF" },
-    { label: "Glossary Linked", val: withGlossary, total, pct: total > 0 ? Math.round(withGlossary/total*100) : 0, color: "#A855F7" },
-    { label: "Avg Score", val: avgScore, total: 100, pct: avgScore, color: "#F59E0B" },
+    { label: "Descriptions", val: withDesc, total, pct: total > 0 ? Math.round(withDesc/total*100) : 0, color: "#58A6FF" },
+    { label: "Owned", val: withOwner, total, pct: total > 0 ? Math.round(withOwner/total*100) : 0, color: "#3FB950" },
+    { label: "Certified", val: certified, total, pct: total > 0 ? Math.round(certified/total*100) : 0, color: "#79C0FF" },
+    { label: "Glossary Linked", val: withGlossary, total, pct: total > 0 ? Math.round(withGlossary/total*100) : 0, color: "#A371F7" },
+    { label: "Avg Score", val: avgScore, total: 100, pct: avgScore, color: "#D29922" },
   ]
 
   const stewardshipChartData = (data?.stewardship ?? []).map((s) => ({
@@ -61,7 +61,7 @@ function GovernanceContent() {
     name: k.charAt(0) + k.slice(1).toLowerCase().replace("_", " "),
     value: v,
   }))
-  const GLOSSARY_COLORS = { Draft: "#6B7280", "Pending approval": "#F59E0B", Published: "#22C55E" }
+  const GLOSSARY_COLORS = { Draft: "#6B7280", "Pending approval": "#D29922", Published: "#3FB950" }
 
   const topPopular = (data?.popularity ?? []).slice(0, 15)
   const needsAttention = (data?.completeness ?? []).filter(c => c.score < 50).slice(0, 10)
@@ -125,9 +125,9 @@ function GovernanceContent() {
                       <XAxis dataKey="name" tick={{ fill: "var(--muted-foreground)", fontSize: 10 }} axisLine={false} tickLine={false} />
                       <YAxis tick={{ fill: "var(--dim-foreground)", fontSize: 10 }} axisLine={false} tickLine={false} />
                       <Tooltip content={<ChartTooltip />} />
-                      <Bar dataKey="owned" name="Owned" fill="#22C55E" radius={[3,3,0,0]} />
-                      <Bar dataKey="unowned" name="Unowned" fill="#334155" radius={[3,3,0,0]} />
-                      <Bar dataKey="certified" name="Certified" fill="#29B5E8" radius={[3,3,0,0]} />
+                      <Bar dataKey="owned" name="Owned" fill="#3FB950" radius={[3,3,0,0]} />
+                      <Bar dataKey="unowned" name="Unowned" fill="#30363D" radius={[3,3,0,0]} />
+                      <Bar dataKey="certified" name="Certified" fill="#58A6FF" radius={[3,3,0,0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 )}
@@ -146,7 +146,7 @@ function GovernanceContent() {
                       <XAxis type="number" tick={{ fill: "var(--dim-foreground)", fontSize: 10 }} axisLine={false} tickLine={false} />
                       <YAxis type="category" dataKey="tableName" tick={{ fill: "var(--muted-foreground)", fontSize: 10 }} axisLine={false} tickLine={false} width={120} />
                       <Tooltip content={<ChartTooltip />} />
-                      <Bar dataKey="queryCount" name="Queries" fill="#29B5E8" radius={[0,3,3,0]}
+                      <Bar dataKey="queryCount" name="Queries" fill="#58A6FF" radius={[0,3,3,0]}
                         label={{ position: "right", fill: "var(--dim-foreground)", fontSize: 10 }} />
                     </BarChart>
                   </ResponsiveContainer>
@@ -193,8 +193,8 @@ function GovernanceContent() {
                         <div className="flex-1 min-w-0">
                           <div className="text-xs font-mono truncate" style={{ color: "var(--foreground)" }}>{c.tableName}</div>
                           <div className="flex items-center gap-1.5 mt-0.5">
-                            {!c.hasDescription && <span className="text-xs px-1.5 py-0.5 rounded" style={{ background: "rgba(239,68,68,0.1)", color: "#F87171", fontSize: 10 }}>no desc</span>}
-                            {!c.hasOwner && <span className="text-xs px-1.5 py-0.5 rounded" style={{ background: "rgba(245,158,11,0.1)", color: "#FCD34D", fontSize: 10 }}>no owner</span>}
+                            {!c.hasDescription && <span className="text-xs px-1.5 py-0.5 rounded" style={{ background: "rgba(248,81,73,0.1)", color: "#F85149", fontSize: 10 }}>no desc</span>}
+                            {!c.hasOwner && <span className="text-xs px-1.5 py-0.5 rounded" style={{ background: "rgba(210,153,34,0.1)", color: "#D29922", fontSize: 10 }}>no owner</span>}
                           </div>
                         </div>
                         <div className="text-sm font-bold" style={{ color: c.score < 25 ? "var(--danger)" : c.score < 50 ? "var(--warning)" : "var(--success)" }}>{c.score}%</div>

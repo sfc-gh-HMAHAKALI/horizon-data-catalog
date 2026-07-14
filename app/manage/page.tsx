@@ -125,7 +125,7 @@ function ManageContent() {
                   <button onClick={saveMetadata} disabled={saving} className="btn-primary">
                     {saving ? "Saving…" : saved ? <><Check size={13} /> Saved</> : <><Save size={13} /> Save Changes</>}
                   </button>
-                  {tableDetail?.certified && <span className="text-sm" style={{ color: "#4ADE80" }}><Check size={13} className="inline mr-1" />Certified</span>}
+                  {tableDetail?.certified && <span className="text-sm" style={{ color: "#3FB950" }}><Check size={13} className="inline mr-1" />Certified</span>}
                 </div>
               </div>
             )}
@@ -182,7 +182,7 @@ function ManageContent() {
                 </div>
                 {extNodes.map((n, i) => (
                   <div key={i} className="flex items-center gap-3 px-4 py-2.5 border-b" style={{ borderColor: "var(--border-subtle)" }}>
-                    <span className="text-xs px-2 py-0.5 rounded" style={{ background: n.nodeType === "SOURCE" ? "rgba(84,110,122,0.2)" : "rgba(0,131,143,0.2)", color: n.nodeType === "SOURCE" ? "#78909C" : "#00ACC1", border: `1px solid ${n.nodeType === "SOURCE" ? "#546E7A40" : "#00838F40"}` }}>{n.nodeType}</span>
+                    <span className="text-xs px-2 py-0.5 rounded" style={{ background: n.nodeType === "SOURCE" ? "rgba(84,110,122,0.2)" : "rgba(0,131,143,0.2)", color: n.nodeType === "SOURCE" ? "#8B949E" : "#79C0FF", border: `1px solid ${n.nodeType === "SOURCE" ? "#484F5840" : "#58A6FF40"}` }}>{n.nodeType}</span>
                     <span className="font-semibold text-xs" style={{ color: "var(--muted-foreground)" }}>{n.systemName}</span>
                     <span className="font-mono text-xs flex-1 truncate" style={{ color: "var(--foreground)" }}>{n.fqn}</span>
                   </div>
