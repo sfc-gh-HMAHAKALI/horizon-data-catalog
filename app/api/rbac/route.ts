@@ -1,4 +1,5 @@
 import { querySnowflake } from "@/lib/snowflake"
+import { cached } from "@/lib/cache"
 export const dynamic = "force-dynamic"
 
 export async function GET(req: Request) {
@@ -10,7 +11,11 @@ export async function GET(req: Request) {
 
   try {
     if (mode === "roles") {
-      const rows = await querySnowflake("SHOW ROLES", {})
+      const rows = await cached(
+        "rbac:all_roles",
+        () => querySnowflake("SHOW ROLES", {}),
+        120_000
+      )
       const roles = (rows as Record<string, unknown>[])
         .map((r) => ({ name: String(r.name ?? r.NAME ?? ""), owner: String(r.owner ?? r.OWNER ?? ""), comment: String(r.comment ?? r.COMMENT ?? "") }))
         .filter((r) => r.name)
@@ -27,7 +32,10 @@ export async function GET(req: Request) {
     }
 
     if (mode === "role_grants" && role) {
-      const rows = await querySnowflake(`SHOW GRANTS TO ROLE "${role.replace(/"/g, '""')}"`, {}).catch(() => [])
+      const rows = await cached(
+        `rbac:grants:${role}`,
+        () => querySnowflake(`SHOW GRANTS TO ROLE "${role.replace(/"/g, '""')}"`, {}).catch(() => [])
+      )
       const grants = (rows as Record<string, unknown>[]).map((r) => ({
         privilege: String(r.privilege ?? r.PRIVILEGE ?? ""),
         grantedOn: String(r.granted_on ?? r.GRANTED_ON ?? ""),

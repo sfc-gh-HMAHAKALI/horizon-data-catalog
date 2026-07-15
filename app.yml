@@ -6,15 +6,17 @@ run:
   command: ["node", ".next/standalone/server.js"]
 
 environment_variables:
+  # REQUIRED: Set to your catalog database name (created by setup.sql)
   - name: CATALOG_DB
     value: "HORIZON_CATALOG_DB"
+  # REQUIRED: Schema within the catalog database
   - name: CATALOG_SCHEMA
     value: "APP"
-  # Set SAILPOINT_BASE_URL to your SailPoint instance URL (e.g., https://sailpoint.yourcompany.com)
+  # OPTIONAL: Set to your identity provider's access request URL
   # - name: SAILPOINT_BASE_URL
-  #   value: "https://sailpoint.yourcompany.com"
+  #   value: "https://identity.yourcompany.com"
 
 profile:
   label: "Horizon Data Catalog"
-  description: "Enterprise data catalog powered by Snowflake Horizon — discovery, lineage, business glossary, role explorer, governance dashboard, and AI assistant"
+  description: "Enterprise data catalog with discovery, governance, data quality, lineage, glossary, and AI-powered insights — built entirely on Snowflake"
   icon: icon.svg

@@ -43,7 +43,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         : theme
 
     setResolvedTheme(resolved)
-    root.classList.toggle("dark", resolved === "dark")
+    root.classList.remove("dark", "light")
+    root.classList.add(resolved)
   }, [theme])
 
   // Keep in sync with OS preference changes when using system theme
@@ -53,7 +54,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     const handler = (e: MediaQueryListEvent) => {
       const next = e.matches ? "dark" : "light"
       setResolvedTheme(next)
-      document.documentElement.classList.toggle("dark", e.matches)
+      document.documentElement.classList.remove("dark", "light")
+      document.documentElement.classList.add(next)
     }
     mq.addEventListener("change", handler)
     return () => mq.removeEventListener("change", handler)

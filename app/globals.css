@@ -64,6 +64,57 @@
     --financial: #D29922;
     --sensitive: #A371F7;
   }
+
+  /* Light theme */
+  .light {
+    --brand-primary:          #0969DA;
+    --brand-primary-dim:      #0550AE;
+    --brand-primary-glow:     rgba(9,105,218,0.08);
+    --brand-accent:           #0550AE;
+    --brand-secondary:        #1A7F37;
+    --brand-nav-bg:           #F6F8FA;
+    --brand-nav-fg:           #1F2328;
+
+    --background:             #FFFFFF;
+    --surface:                #F6F8FA;
+    --surface-2:              #F0F2F5;
+    --surface-3:              #E8EAED;
+    --surface-hover:          #E8EAED;
+
+    --border:                 #D0D7DE;
+    --border-subtle:          #E8EAED;
+    --border-emphasis:        #AFB8C1;
+
+    --foreground:             #1F2328;
+    --muted-foreground:       #656D76;
+    --dim-foreground:         #8C959F;
+
+    --card:                   var(--surface);
+    --card-foreground:        var(--foreground);
+    --popover:                #FFFFFF;
+    --popover-foreground:     var(--foreground);
+    --primary:                var(--brand-primary);
+    --primary-foreground:     #ffffff;
+    --secondary:              var(--surface-2);
+    --secondary-foreground:   var(--foreground);
+    --muted:                  var(--surface-2);
+    --accent:                 var(--surface-hover);
+    --accent-foreground:      var(--foreground);
+    --destructive:            #CF222E;
+    --destructive-foreground: #ffffff;
+    --input:                  var(--surface-2);
+    --ring:                   var(--brand-primary);
+
+    --success:   #1A7F37;
+    --warning:   #9A6700;
+    --danger:    #CF222E;
+    --info:      #0969DA;
+
+    --phi:       #CF222E;
+    --pii:       #BC4C00;
+    --financial: #9A6700;
+    --sensitive: #8250DF;
+  }
 }
 
 @theme inline {
@@ -100,6 +151,9 @@
 
   html {
     color-scheme: dark;
+  }
+  html.light {
+    color-scheme: light;
   }
 
   body {

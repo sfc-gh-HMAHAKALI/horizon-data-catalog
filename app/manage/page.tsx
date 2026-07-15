@@ -1,9 +1,11 @@
 "use client"
 
-import { Suspense, useState, useEffect } from "react"
+import { Suspense, useState, useEffect, useCallback } from "react"
 import { motion } from "framer-motion"
-import { Settings, Save, GitBranch, Image, User, Check } from "lucide-react"
+import { Settings, Save, GitBranch, Image, User, Check, Trash2, Eye } from "lucide-react"
 import { CATALOG_DB, CATALOG_SCHEMA_NAME } from "@/lib/constants"
+
+interface UploadedDiagram { diagramId: string; fileName: string; mimeType: string; attachedTable: string; description: string; uploadedBy: string; uploadedAt: string }
 
 function ManageContent() {
   const preselectedTable = ""
@@ -23,12 +25,19 @@ function ManageContent() {
   const [newEdge, setNewEdge] = useState({ sourceId: "", targetId: "", transformation: "" })
   const [addingEdge, setAddingEdge] = useState(false)
 
+  // ERD diagrams upload
+  const [diagrams, setDiagrams] = useState<UploadedDiagram[]>([])
+  const [uploading, setUploading] = useState(false)
+  const [uploadAttachTable, setUploadAttachTable] = useState("")
+  const [uploadDesc, setUploadDesc] = useState("")
+  const [viewingDiagram, setViewingDiagram] = useState<{ id: string; data: string; mime: string } | null>(null)
+
   useEffect(() => {
     fetch("/api/assets?limit=500")
       .then(r => r.json())
       .then(d => setTableNames((d.assets ?? []).map((t: {tableName:string}) => t.tableName)))
       .catch(() => {})
-    fetch("/api/lineage")
+    fetch("/api/erd/upload").then(r => r.json()).then(d => setDiagrams(d.diagrams ?? [])).catch(() => {})
       .then(r => r.json())
       .then(d => setExtNodes(d.externalNodes ?? []))
       .catch(() => {})
@@ -193,35 +202,110 @@ function ManageContent() {
         )}
 
         {tab === "diagrams" && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="max-w-2xl space-y-5">
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="max-w-3xl space-y-5">
             <p className="text-sm" style={{ color: "var(--muted-foreground)" }}>
-              Upload ER diagram images (PNG, SVG, JPG) and attach them to table definitions or glossary terms.
-              Images are stored in the Snowflake catalog stage.
+              Upload ER diagram images (PNG, SVG, JPG) and attach them to table definitions. Images are stored in the catalog database.
             </p>
             <div className="glass-card p-6">
-              <div className="border-2 border-dashed rounded-xl p-10 text-center transition-all"
+              <div className="border-2 border-dashed rounded-xl p-8 text-center transition-all"
                 style={{ borderColor: "var(--border)", background: "var(--surface-2)" }}
                 onDragOver={(e) => { e.preventDefault(); e.currentTarget.style.borderColor = "var(--brand-primary)" }}
-                onDragLeave={(e) => { e.currentTarget.style.borderColor = "var(--border)" }}>
+                onDragLeave={(e) => { e.currentTarget.style.borderColor = "var(--border)" }}
+                onDrop={async (e) => {
+                  e.preventDefault()
+                  e.currentTarget.style.borderColor = "var(--border)"
+                  const file = e.dataTransfer.files[0]
+                  if (!file) return
+                  setUploading(true)
+                  const reader = new FileReader()
+                  reader.onload = async () => {
+                    const base64 = (reader.result as string).split(",")[1]
+                    const res = await fetch("/api/erd/upload", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fileName: file.name, mimeType: file.type, imageData: base64, attachedTable: uploadAttachTable || null, description: uploadDesc || null }) })
+                    const d = await res.json()
+                    if (d.success) { setDiagrams(prev => [{ diagramId: d.diagramId, fileName: file.name, mimeType: file.type, attachedTable: uploadAttachTable, description: uploadDesc, uploadedBy: "You", uploadedAt: new Date().toISOString() }, ...prev]); setUploadDesc(""); setUploadAttachTable("") }
+                    setUploading(false)
+                  }
+                  reader.readAsDataURL(file)
+                }}>
                 <Image size={32} className="mx-auto mb-3" style={{ color: "var(--dim-foreground)" }} />
-                <div className="text-sm font-semibold mb-1" style={{ color: "var(--foreground)" }}>Drop ER diagram here</div>
+                <div className="text-sm font-semibold mb-1" style={{ color: "var(--foreground)" }}>{uploading ? "Uploading..." : "Drop ER diagram here"}</div>
                 <div className="text-xs mb-3" style={{ color: "var(--dim-foreground)" }}>PNG, SVG, JPG — max 10MB</div>
                 <label className="btn-ghost text-xs px-3 py-1.5 cursor-pointer">
                   Browse File
-                  <input type="file" className="hidden" accept=".png,.jpg,.jpeg,.svg" />
+                  <input type="file" className="hidden" accept=".png,.jpg,.jpeg,.svg" onChange={async (e) => {
+                    const file = e.target.files?.[0]
+                    if (!file) return
+                    setUploading(true)
+                    const reader = new FileReader()
+                    reader.onload = async () => {
+                      const base64 = (reader.result as string).split(",")[1]
+                      const res = await fetch("/api/erd/upload", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fileName: file.name, mimeType: file.type, imageData: base64, attachedTable: uploadAttachTable || null, description: uploadDesc || null }) })
+                      const d = await res.json()
+                      if (d.success) { setDiagrams(prev => [{ diagramId: d.diagramId, fileName: file.name, mimeType: file.type, attachedTable: uploadAttachTable, description: uploadDesc, uploadedBy: "You", uploadedAt: new Date().toISOString() }, ...prev]); setUploadDesc(""); setUploadAttachTable("") }
+                      setUploading(false)
+                    }
+                    reader.readAsDataURL(file)
+                  }} />
                 </label>
               </div>
               <div className="mt-4 space-y-3">
                 <div>
                   <label className="block text-xs font-semibold mb-1.5" style={{ color: "var(--muted-foreground)" }}>Attach to Table (optional)</label>
-                  <select className="w-full px-3 py-2 rounded-lg text-sm" style={{ background: "var(--surface-2)", border: "1px solid var(--border)", color: "var(--foreground)", outline: "none" }}>
-                    <option value="">(glossary term or schema-level)</option>
+                  <select value={uploadAttachTable} onChange={(e) => setUploadAttachTable(e.target.value)} className="w-full px-3 py-2 rounded-lg text-sm" style={{ background: "var(--surface-2)", border: "1px solid var(--border)", color: "var(--foreground)", outline: "none" }}>
+                    <option value="">(schema-level / general)</option>
                     {tableNames.map(t => <option key={t} value={t}>{t}</option>)}
                   </select>
                 </div>
-                <button className="btn-primary"><Image size={13} /> Upload Diagram</button>
+                <div>
+                  <label className="block text-xs font-semibold mb-1.5" style={{ color: "var(--muted-foreground)" }}>Description (optional)</label>
+                  <input type="text" value={uploadDesc} onChange={(e) => setUploadDesc(e.target.value)} placeholder="e.g. Patient data model v2" className="search-input text-sm" style={{ paddingLeft: 12 }} />
+                </div>
               </div>
             </div>
+
+            {/* Uploaded diagrams gallery */}
+            {diagrams.length > 0 && (
+              <div>
+                <h3 className="text-sm font-semibold mb-3" style={{ color: "var(--foreground)" }}>Uploaded Diagrams ({diagrams.length})</h3>
+                <div className="space-y-3">
+                  {diagrams.map(d => (
+                    <div key={d.diagramId} className="glass-card p-4 flex items-center gap-4">
+                      <div style={{ width: 40, height: 40, borderRadius: 8, background: "var(--surface-2)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                        <Image size={16} style={{ color: "var(--brand-primary)" }} />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="text-sm font-semibold truncate" style={{ color: "var(--foreground)" }}>{d.fileName}</div>
+                        <div className="text-xs" style={{ color: "var(--dim-foreground)" }}>
+                          {d.attachedTable || "General"} &middot; {d.uploadedBy} &middot; {new Date(d.uploadedAt).toLocaleDateString()}
+                        </div>
+                        {d.description && <div className="text-xs mt-0.5" style={{ color: "var(--muted-foreground)" }}>{d.description}</div>}
+                      </div>
+                      <button onClick={async () => {
+                        const res = await fetch(`/api/erd/upload/${d.diagramId}`)
+                        const data = await res.json()
+                        if (data.imageData) setViewingDiagram({ id: d.diagramId, data: data.imageData, mime: data.mimeType })
+                      }} className="btn-ghost text-xs px-3 py-1.5" style={{ display: "flex", alignItems: "center", gap: 4 }}>
+                        <Eye size={12} /> View
+                      </button>
+                      <button onClick={async () => {
+                        await fetch(`/api/erd/upload?id=${d.diagramId}`, { method: "DELETE" })
+                        setDiagrams(prev => prev.filter(x => x.diagramId !== d.diagramId))
+                      }} className="btn-ghost text-xs px-2 py-1.5" style={{ color: "#ef4444" }}>
+                        <Trash2 size={12} />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Image viewer modal */}
+            {viewingDiagram && (
+              <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.8)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 1000, cursor: "pointer" }}
+                onClick={() => setViewingDiagram(null)}>
+                <img src={`data:${viewingDiagram.mime};base64,${viewingDiagram.data}`} alt="ERD Diagram" style={{ maxWidth: "90vw", maxHeight: "90vh", borderRadius: 12, boxShadow: "0 20px 60px rgba(0,0,0,0.5)" }} />
+              </div>
+            )}
           </motion.div>
         )}
       </div>

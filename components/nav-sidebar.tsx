@@ -5,14 +5,25 @@ import { usePathname } from "next/navigation"
 import {
   LayoutDashboard, Search, Network, GitBranch, BookOpen,
   Shield, BarChart3, Settings, ChevronLeft, ChevronRight,
-  Database, Keyboard, Users,
+  Database, Keyboard, Users, Moon, Sun,
 } from "lucide-react"
 import { useState } from "react"
 import { APP_TITLE, APP_SUBTITLE, NAV_ITEMS } from "@/lib/constants"
+import { useTheme } from "@/components/theme-provider"
 
 const ICON_MAP: Record<string, React.ComponentType<{ size?: number; className?: string }>> = {
   LayoutDashboard, Search, Network, GitBranch, BookOpen,
   Shield, BarChart3, Settings, Users,
+}
+
+function SnowflakeLogo({ size = 16 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+      <path d="M12 2v20M12 2l-3 3M12 2l3 3M12 22l-3-3M12 22l3-3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M3.34 7l17.32 10M3.34 7l1.73 3.46M3.34 7l4.33-.5M20.66 17l-1.73-3.46M20.66 17l-4.33.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M3.34 17l17.32-10M3.34 17l4.33.5M3.34 17l1.73-3.46M20.66 7l-4.33-.5M20.66 7l-1.73 3.46" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  )
 }
 
 interface NavSidebarProps {
@@ -23,6 +34,7 @@ interface NavSidebarProps {
 export function NavSidebar({ pendingApprovals = 0, schema }: NavSidebarProps) {
   const pathname = usePathname()
   const [collapsed, setCollapsed] = useState(false)
+  const { resolvedTheme, setTheme } = useTheme()
 
   return (
     <aside
@@ -44,15 +56,11 @@ export function NavSidebar({ pendingApprovals = 0, schema }: NavSidebarProps) {
           className="shrink-0 flex items-center justify-center rounded-lg"
           style={{
             width: 32, height: 32,
-            background: "linear-gradient(135deg, #58A6FF, #388BFD)",
-            boxShadow: "0 2px 8px rgba(56,139,253,0.3)",
+            background: "linear-gradient(135deg, #29B5E8, #0D9DD9)",
+            boxShadow: "0 2px 8px rgba(41,181,232,0.3)",
           }}
         >
-          {/* Inline catalog icon */}
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-            <circle cx="9" cy="9" r="7" stroke="white" strokeWidth="1.5" fill="none" />
-            <path d="M5 7h8M5 9.5h6M5 12h4" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
-          </svg>
+          <SnowflakeLogo size={18} />
         </div>
         {!collapsed && (
           <div className="overflow-hidden">
@@ -131,6 +139,18 @@ export function NavSidebar({ pendingApprovals = 0, schema }: NavSidebarProps) {
 
       {/* Footer */}
       <div className="px-2 pb-4 pt-2 border-t space-y-1" style={{ borderColor: "var(--border-subtle)" }}>
+        {/* Theme toggle */}
+        <button
+          onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+          className="w-full flex items-center gap-3 px-3 py-2 rounded-md text-xs transition-all"
+          style={{ color: "var(--muted-foreground)", background: "transparent" }}
+          onMouseEnter={(e) => { e.currentTarget.style.background = "var(--surface-hover)"; e.currentTarget.style.color = "var(--foreground)" }}
+          onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "var(--muted-foreground)" }}
+        >
+          {resolvedTheme === "dark" ? <Sun size={14} /> : <Moon size={14} />}
+          {!collapsed && <span>{resolvedTheme === "dark" ? "Light Mode" : "Dark Mode"}</span>}
+        </button>
+
         {!collapsed && (
           <div
             className="flex items-center gap-2 px-3 py-2 rounded-md text-xs"
@@ -140,6 +160,19 @@ export function NavSidebar({ pendingApprovals = 0, schema }: NavSidebarProps) {
             <span>⌘K to search</span>
           </div>
         )}
+
+        {/* Snowflake branding */}
+        {!collapsed && (
+          <div className="flex items-center gap-2 px-3 py-2 rounded-md" style={{ color: "var(--dim-foreground)" }}>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2v20M12 2l-3 3M12 2l3 3M12 22l-3-3M12 22l3-3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              <path d="M3.34 7l17.32 10M3.34 7l1.73 3.46M3.34 7l4.33-.5M20.66 17l-1.73-3.46M20.66 17l-4.33.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              <path d="M3.34 17l17.32-10M3.34 17l4.33.5M3.34 17l1.73-3.46M20.66 7l-4.33-.5M20.66 7l-1.73 3.46" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+            <span style={{ fontSize: 10 }}>Built on Snowflake</span>
+          </div>
+        )}
+
         <button
           onClick={() => setCollapsed(!collapsed)}
           className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-md text-xs transition-all"

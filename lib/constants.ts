@@ -12,7 +12,7 @@ export const CATALOG_SCHEMA_NAME = process.env.CATALOG_SCHEMA ?? "APP"
 export const SAILPOINT_BASE_URL = process.env.SAILPOINT_BASE_URL ?? ""
 
 /** Cortex model used for the AI chat assistant */
-export const CORTEX_MODEL = "claude-3-5-sonnet"
+export const CORTEX_MODEL = process.env.CORTEX_MODEL ?? "llama3.1-70b"
 
 /** Sensitivity level ordering and colors */
 export const SENSITIVITY_LEVELS = ["PHI", "PII", "FINANCIAL", "SENSITIVE", "TAGGED", "NONE"] as const
@@ -50,11 +50,14 @@ export const STATUS_COLORS: Record<GlossaryStatus, { bg: string; text: string; b
 export const NAV_ITEMS = [
   { href: "/",           label: "Overview",       icon: "LayoutDashboard" },
   { href: "/discovery",  label: "Discovery",      icon: "Search" },
+  { href: "/quality",    label: "Data Quality",   icon: "ShieldCheck" },
+  { href: "/compliance", label: "Compliance",     icon: "Shield" },
+  { href: "/workflows",  label: "Workflows",      icon: "GitPullRequest" },
   { href: "/erd",        label: "ERD Graph",      icon: "Network" },
   { href: "/lineage",    label: "Lineage",        icon: "GitBranch" },
   { href: "/glossary",   label: "Glossary",       icon: "BookOpen" },
-  { href: "/rbac",       label: "RBAC Explorer",  icon: "Users" },
-  { href: "/roles",      label: "Role Explorer",  icon: "Shield" },
+  { href: "/rbac",       label: "Access Control", icon: "Lock" },
+  { href: "/roles",      label: "Role Explorer",  icon: "Users" },
   { href: "/governance", label: "Governance",     icon: "BarChart3" },
   { href: "/manage",     label: "Manage",         icon: "Settings" },
 ] as const

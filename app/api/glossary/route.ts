@@ -46,6 +46,9 @@ export async function GET(req: Request) {
       linkedTables: (() => {
         try { return JSON.parse(String(r.LINKED_TABLES ?? "[]")) } catch { return [] }
       })(),
+      linkedColumns: (() => {
+        try { return JSON.parse(String(r.LINKED_COLUMNS ?? "[]")) } catch { return [] }
+      })(),
       diagramUrl:  String(r.DIAGRAM_STAGE_URL ?? ""),
       createdBy:   String(r.CREATED_BY ?? ""),
       createdAt:   String(r.CREATED_AT ?? ""),

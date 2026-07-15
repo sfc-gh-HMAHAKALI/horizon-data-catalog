@@ -31,7 +31,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ fqn: str
   }
 
   try {
-    const [tableInfo, columns, ownership, glossaryTerms, grants] = await Promise.all([
+    const [tableInfo, columns, ownership, glossaryTerms, grants, upstreamRaw, downstreamRaw] = await Promise.all([
       querySnowflake(
         `SELECT TABLE_NAME, TABLE_TYPE, ROW_COUNT, COMMENT, LAST_ALTERED
          FROM "${db}".INFORMATION_SCHEMA.TABLES
@@ -74,6 +74,26 @@ export async function GET(req: Request, { params }: { params: Promise<{ fqn: str
          ORDER BY PRIVILEGE, GRANTEE_NAME`,
         {}
       ).catch(() => []),
+
+      // Upstream: external sources that map TO this table
+      querySnowflake(
+        `SELECT n.SYSTEM_NAME, n.NODE_TYPE, n.FQN, n.DESCRIPTION
+         FROM ${CATALOG_DB}.${CATALOG_SCHEMA_NAME}.CATALOG_OPENLINEAGE_NODES n
+         WHERE n.MAPS_TO_SNOWFLAKE_TABLE = '${table.replace(/'/g,"''")}'
+           AND n.NODE_TYPE = 'SOURCE'`,
+        {}
+      ).catch(() => []),
+
+      // Downstream: BI tools connected via edges from this table's source nodes
+      querySnowflake(
+        `SELECT DISTINCT t.SYSTEM_NAME, t.NODE_TYPE, t.FQN, t.DESCRIPTION
+         FROM ${CATALOG_DB}.${CATALOG_SCHEMA_NAME}.CATALOG_OPENLINEAGE_EDGES e
+         JOIN ${CATALOG_DB}.${CATALOG_SCHEMA_NAME}.CATALOG_OPENLINEAGE_NODES s ON e.SOURCE_NODE_ID = s.NODE_ID
+         JOIN ${CATALOG_DB}.${CATALOG_SCHEMA_NAME}.CATALOG_OPENLINEAGE_NODES t ON e.TARGET_NODE_ID = t.NODE_ID
+         WHERE s.MAPS_TO_SNOWFLAKE_TABLE = '${table.replace(/'/g,"''")}'
+           AND t.NODE_TYPE = 'BI'`,
+        {}
+      ).catch(() => []),
     ])
 
     const t = (tableInfo as Record<string,unknown>[])[0] ?? {}
@@ -107,6 +127,16 @@ export async function GET(req: Request, { params }: { params: Promise<{ fqn: str
       grants: (grants as Record<string,unknown>[]).map((g) => ({
         roleName:  String(g.ROLE_NAME ?? ""),
         privilege: String(g.PRIVILEGE ?? ""),
+      })),
+      upstream: (upstreamRaw as Record<string,unknown>[]).map((u) => ({
+        system: String(u.SYSTEM_NAME ?? ""),
+        fqn: String(u.FQN ?? ""),
+        description: String(u.DESCRIPTION ?? ""),
+      })),
+      downstream: (downstreamRaw as Record<string,unknown>[]).map((d) => ({
+        system: String(d.SYSTEM_NAME ?? ""),
+        fqn: String(d.FQN ?? ""),
+        description: String(d.DESCRIPTION ?? ""),
       })),
     })
   } catch (e) {

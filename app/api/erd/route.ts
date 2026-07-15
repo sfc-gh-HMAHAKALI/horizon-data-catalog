@@ -1,4 +1,5 @@
 import { querySnowflake } from "@/lib/snowflake"
+import { cached } from "@/lib/cache"
 export const dynamic = "force-dynamic"
 
 export async function GET(req: Request) {
@@ -9,22 +10,38 @@ export async function GET(req: Request) {
 
   try {
     const [tables, columns, pks, fks] = await Promise.all([
-      querySnowflake(
-        `SELECT TABLE_NAME, TABLE_TYPE, ROW_COUNT, COMMENT
-         FROM "${db}".INFORMATION_SCHEMA.TABLES
-         WHERE TABLE_SCHEMA='${schema}' AND TABLE_TYPE IN ('BASE TABLE','VIEW')
-         ORDER BY TABLE_NAME`,
-        {}
+      cached(
+        `erd:tables:${db}.${schema}`,
+        () => querySnowflake(
+          `SELECT TABLE_NAME, TABLE_TYPE, ROW_COUNT, COMMENT
+           FROM "${db}".INFORMATION_SCHEMA.TABLES
+           WHERE TABLE_SCHEMA='${schema}' AND TABLE_TYPE IN ('BASE TABLE','VIEW')
+           ORDER BY TABLE_NAME`,
+          {}
+        ),
+        90_000
       ),
-      querySnowflake(
-        `SELECT TABLE_NAME, COLUMN_NAME, DATA_TYPE, IS_NULLABLE, ORDINAL_POSITION
-         FROM "${db}".INFORMATION_SCHEMA.COLUMNS
-         WHERE TABLE_SCHEMA='${schema}'
-         ORDER BY TABLE_NAME, ORDINAL_POSITION`,
-        {}
+      cached(
+        `erd:columns:${db}.${schema}`,
+        () => querySnowflake(
+          `SELECT TABLE_NAME, COLUMN_NAME, DATA_TYPE, IS_NULLABLE, ORDINAL_POSITION
+           FROM "${db}".INFORMATION_SCHEMA.COLUMNS
+           WHERE TABLE_SCHEMA='${schema}'
+           ORDER BY TABLE_NAME, ORDINAL_POSITION`,
+          {}
+        ),
+        90_000
       ),
-      querySnowflake(`SHOW PRIMARY KEYS IN SCHEMA "${db}"."${schema}"`, {}).catch(() => []),
-      querySnowflake(`SHOW IMPORTED KEYS IN SCHEMA "${db}"."${schema}"`, {}).catch(() => []),
+      cached(
+        `erd:pks:${db}.${schema}`,
+        () => querySnowflake(`SHOW PRIMARY KEYS IN SCHEMA "${db}"."${schema}"`, {}).catch(() => []),
+        90_000
+      ),
+      cached(
+        `erd:fks:${db}.${schema}`,
+        () => querySnowflake(`SHOW IMPORTED KEYS IN SCHEMA "${db}"."${schema}"`, {}).catch(() => []),
+        90_000
+      ),
     ])
 
     // Normalise column names from SHOW commands

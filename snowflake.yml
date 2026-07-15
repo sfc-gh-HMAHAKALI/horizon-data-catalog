@@ -4,8 +4,9 @@ entities:
   horizon_catalog:
     type: snowflake-app
     identifier:
+      # CHANGE THESE to your target database and schema
       name: HORIZON_CATALOG
-      database: RESMED_DEMO_DB
+      database: YOUR_DATABASE
       schema: APPS
     artifacts:
       - src: ./*
@@ -19,7 +20,10 @@ entities:
           - .git
           - snowflake.log
 
-    query_warehouse: AI_ML_WH_SALES
+    # CHANGE THIS to your warehouse name
+    query_warehouse: YOUR_WAREHOUSE
     build_eai:
+      # CHANGE THIS to your external access integration name
       name: ALLOW_ALL_EAI
-    code_workspace: RESMED_DEMO_DB.APPS.SNOWFLAKE_APPS
+    # CHANGE THIS to your workspace path (database.schema.workspace_name)
+    code_workspace: YOUR_DATABASE.APPS.SNOWFLAKE_APPS

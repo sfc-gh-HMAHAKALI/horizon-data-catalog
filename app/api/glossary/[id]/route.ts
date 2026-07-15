@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic"
 export async function PATCH(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
   const body = await req.json()
-  const { action, reviewer, note, term, definition, domainId, ownerEmail, linkedTables } = body
+  const { action, reviewer, note, term, definition, domainId, ownerEmail, linkedTables, linkedColumns } = body
 
   const esc = (v: unknown) => v == null ? "NULL" : `'${String(v).replace(/'/g,"''")}'`
 
@@ -42,6 +42,10 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
       if (linkedTables !== undefined) {
         const j = JSON.stringify(linkedTables).replace(/'/g,"''")
         setParts.push(`LINKED_TABLES=PARSE_JSON('${j}')`)
+      }
+      if (linkedColumns !== undefined) {
+        const j = JSON.stringify(linkedColumns).replace(/'/g,"''")
+        setParts.push(`LINKED_COLUMNS=PARSE_JSON('${j}')`)
       }
       await querySnowflake(
         `UPDATE ${CATALOG_DB}.${CATALOG_SCHEMA_NAME}.CATALOG_GLOSSARY_TERMS

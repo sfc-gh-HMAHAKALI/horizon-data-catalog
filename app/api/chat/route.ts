@@ -4,27 +4,19 @@ export const dynamic = "force-dynamic"
 
 export async function POST(req: Request) {
   try {
-    const { messages } = await req.json()
+    const { messages, botType = "aurora" } = await req.json()
     if (!messages || !Array.isArray(messages)) {
       return Response.json({ error: "messages array required" }, { status: 400 })
     }
 
-    // Build account-wide catalog context
-    let context = `You are the Horizon Data Catalog AI assistant. You help users discover data, understand governance, and manage access.\n\n`
-    context += `## CAPABILITIES\n`
-    context += `- Answer questions about registered assets, glossary terms, domains, and ownership\n`
-    context += `- Help with RBAC: explain who has access to what, suggest grants\n`
-    context += `- Generate SQL for GRANT/REVOKE operations when asked\n`
-    context += `- Navigate users to the right page in the app\n\n`
-    context += `## RBAC ACTIONS\n`
-    context += `When the user asks to grant or revoke access, respond with:\n`
-    context += `1. The exact SQL command\n`
-    context += `2. A note saying: "To execute this, use the RBAC Explorer page (Grant/Revoke button) or run this SQL in Snowsight."\n`
-    context += `3. If you cannot determine the exact object or role, ask for clarification.\n\n`
-    context += `## LIMITATIONS\n`
-    context += `- You CANNOT execute GRANT/REVOKE directly from chat. Tell the user to use the RBAC Explorer UI or Snowsight.\n`
-    context += `- You CANNOT modify glossary terms or asset metadata from chat. Direct users to the Glossary or Manage pages.\n`
-    context += `- You CAN answer questions, explain access patterns, and generate SQL.\n\n`
+    // Bot-specific system prompts
+    const botPrompts: Record<string, string> = {
+      aurora: `You are Aurora, the Discovery Bot for the Horizon Data Catalog built on Snowflake. You help users find tables, understand schemas, explain column meanings, and suggest joins between tables. You're friendly, concise, and always provide SQL examples when helpful. Focus on data discovery and understanding.`,
+      frost: `You are Frost, the Governance Bot for the Horizon Data Catalog built on Snowflake. You specialize in access control, RBAC, masking policies, and compliance. When asked about access, generate exact GRANT/REVOKE SQL. Explain who has access to what and why. Always recommend the principle of least privilege.`,
+      drift: `You are Drift, the Data Quality Bot for the Horizon Data Catalog built on Snowflake. You help users understand data quality metrics, create DMF (Data Metric Function) rules, diagnose data anomalies, and suggest remediation steps. Provide SQL for creating quality checks when asked.`,
+    }
+
+    let context = (botPrompts[botType] ?? botPrompts.aurora) + "\n\n"
 
     try {
       const [assets, glossary, domains] = await Promise.all([
@@ -60,9 +52,9 @@ export async function POST(req: Request) {
       }
 
       if ((domains as unknown[]).length > 0) {
-        context += "\n== DOMAINS (with SailPoint roles) ==\n"
+        context += "\n== DOMAINS ==\n"
         for (const d of domains as Record<string, unknown>[]) {
-          context += `${d.NAME} | SailPoint: ${d.SAILPOINT_ROLE ?? "none"} | Owner: ${d.OWNER_EMAIL ?? "none"}\n`
+          context += `${d.NAME} | Owner: ${d.OWNER_EMAIL ?? "none"}\n`
         }
       }
 
@@ -77,9 +69,9 @@ export async function POST(req: Request) {
       { role: "system", content: context },
       ...messages.slice(-10),
     ]
-    const messagesJson = JSON.stringify(apiMessages).replace(/'/g, "\\'")
+    const messagesJson = JSON.stringify(apiMessages)
     const result = await querySnowflake(
-      `SELECT SNOWFLAKE.CORTEX.COMPLETE('${CORTEX_MODEL}', PARSE_JSON('${messagesJson}')) AS RESP`,
+      `SELECT SNOWFLAKE.CORTEX.COMPLETE('${CORTEX_MODEL}', PARSE_JSON($$${messagesJson}$$), {}) AS RESP`,
       {}
     )
 
